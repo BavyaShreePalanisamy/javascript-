@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Unit Converter Hub - convert length, mass, temperature and more.">
+  <meta name="theme-color" content="#101827">
+  <title>Unit Converter Hub</title>
+  <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./css/responsive.css">
+  <script type="module" src="./js/app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="./index.html" aria-label="Unit Converter Hub home">
+        <span class="brand-icon">↔</span>
+        <span>Unit<span class="brand-accent">Hub</span></span>
+      </a>
+      <div class="top-actions">
+        <span class="status-dot"></span><span class="offline-label">Works offline</span>
+        <button class="theme-button" id="theme-toggle" type="button" aria-label="Toggle dark mode">☼</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <p class="eyebrow">EVERYDAY CONVERSIONS, MADE SIMPLE</p>
+        <h1>Convert anything.<br><span>Understand everything.</span></h1>
+        <p class="hero-copy">A simple, accurate place for all your measurement conversions.</p>
+      </section>
+
+      <section class="workspace" aria-label="Unit converter">
+        <div class="category-panel">
+          <div class="section-heading">
+            <div><p class="eyebrow">EXPLORE</p><h2>Categories</h2></div>
+            <span class="category-count">08 types</span>
+          </div>
+          <div class="category-tabs" id="category-tabs" role="tablist" aria-label="Conversion categories"></div>
+          <div class="favourites-block">
+            <div class="mini-heading"><span>★</span> Quick favourites</div>
+            <div id="favourites" class="favourite-list"></div>
+          </div>
+        </div>
+
+        <div class="converter-panel">
+          <div class="panel-heading">
+            <div><p class="eyebrow" id="category-eyebrow">LENGTH CONVERTER</p><h2 id="category-title">Length</h2></div>
+            <span class="live-pill"><span></span> Live conversion</span>
+          </div>
+          <div class="conversion-grid">
+            <label class="unit-box">
+              <span class="field-label">FROM</span>
+              <select id="from-unit" aria-label="Convert from unit"></select>
+              <input id="input-value" type="number" inputmode="decimal" step="any" value="1" aria-label="Value to convert">
+            </label>
+            <button id="swap-button" class="swap-button" type="button" aria-label="Swap units" title="Swap units">⇄</button>
+            <label class="unit-box">
+              <span class="field-label">TO</span>
+              <select id="to-unit" aria-label="Convert to unit"></select>
+              <div class="output-value" id="output-value" aria-live="polite">1000</div>
+            </label>
+          </div>
+          <p class="validation-message" id="validation-message" role="alert"></p>
+          <div class="result-footer">
+            <p id="formula-line">Formula: 1 km = 1000 m</p>
+            <button id="copy-button" class="copy-button" type="button">▢ Copy result</button>
+          </div>
+          <div class="all-results">
+            <div class="subsection-heading"><div><p class="eyebrow">AT A GLANCE</p><h3>Converted to other units</h3></div></div>
+            <div id="other-results" class="result-chips"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="lower-grid">
+        <article class="info-card">
+          <div class="card-heading"><div><p class="eyebrow">REFERENCE</p><h2>Unit reference table</h2></div><span class="card-icon">▦</span></div>
+          <p class="muted">See how 1 selected unit compares with the other units in this category.</p>
+          <div class="table-wrap">
+            <table><thead><tr><th>Unit</th><th>Value for 1 <span id="reference-base">km</span></th></tr></thead><tbody id="reference-table"></tbody></table>
+          </div>
+        </article>
+        <article class="info-card history-card">
+          <div class="card-heading"><div><p class="eyebrow">YOUR ACTIVITY</p><h2>Recent conversions</h2></div><button id="clear-history" class="text-button" type="button">Clear all</button></div>
+          <div id="recent-list" class="recent-list"></div>
+        </article>
+      </section>
+
+      <section class="tip-banner">
+        <div class="tip-icon">✦</div>
+        <div><strong>Quick tip</strong><p>Choose a category, enter a value, and your result updates instantly. Use the swap button to reverse the conversion.</p></div>
+      </section>
+    </main>
+
+    <footer><span>© 2026 UnitHub</span><span>Built with HTML · CSS · JavaScript</span></footer>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
